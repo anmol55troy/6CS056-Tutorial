@@ -16,76 +16,19 @@
 
     <div>
         <x-searchbar id="task-search" />
-        <div>
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Task</th>
-                        <th>Status</th>
-                        <th>Due Date</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    @forelse($tasks as $task)
-
-                    <tr>
-                        <td>
-                            <strong>{{ $task->title }}</strong>
-                        </td>
-
-                        <td>
-                            <span>
-                                {{ ucfirst(str_replace('_', ' ', $task->status)) }}
-                            </span>
-                        </td>
-
-                        <td>
-                            {{ $task->due_date?->format('M d, Y') ?? 'Not set' }}
-                        </td>
-
-                        <td>
-                            <div>
-
-                                <a href="{{ route('tasks.show', $task) }}">
-                                    View
-                                </a>
-
-                                <a href="{{ route('tasks.edit', $task) }}">
-                                    Edit
-                                </a>
-                                <button data-id="{{$task->id}}" onclick="openDeleteConfirmation(this)">
-                                    Delete
-                                </button>
-
-                            </div>
-                        </td>
-                    </tr>
-
-                    @empty
-
-                    <tr>
-                        <td colspan="4">
-                            <div>
-                                <h3>No tasks found</h3>
-                                <p>Create your first task to get started.</p>
-                            </div>
-                        </td>
-                    </tr>
-
-                    @endforelse
-
-                </tbody>
-
-            </table>
-
+        <div id="tasks-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            @forelse($tasks as $task)
+            <x-task-card :task="$task" />
+            @empty
+            <div class="col-span-full rounded-lg border border-gray-200 bg-white p-8 text-center">
+                <h3 class="text-lg font-semibold text-gray-800">No tasks found</h3>
+                <p class="mt-2 text-sm text-gray-500">Create your first task to get started.</p>
+            </div>
+            @endforelse
         </div>
         <x-modal id="task-modal" />
     </div>
     @push("scripts")
-    <script src="/js/tasks.js"></script>
+    <script src="{{ asset('js/tasks.js') }}"></script>
     @endpush
 </x-layouts.app>
